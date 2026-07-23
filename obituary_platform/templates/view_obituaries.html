@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta property="og:title"
+      content="{{ page_title if page_title else 'Obituary Platform' }}">
+
+<meta property="og:description"
+      content="{{ meta_description if meta_description else 'Online obituary management platform.' }}">
+
+<meta property="og:type"
+      content="website">
+
+<meta property="og:url"
+      content="{{ request.url }}">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>View Obituaries</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="canonical" href="{{ request.url }}">          
+
+
+<script type="application/ld+json">
+{
+    "@context":"https://schema.org",
+    "@type":"WebSite",
+    "name":"Obituary Platform",
+    "url":"{{ request.url }}"
+}
+</script>
+</head>
+
+<body>
+
+<main class="container">
+
+<h1>Submitted Obituaries</h1>
+<p style="text-align:center; margin-bottom:20px;">
+    <a href="{{ url_for('home') }}">
+        Submit Another Obituary
+    </a>
+</p>
+
+<table>
+
+    <thead>
+
+        <tr>
+
+            <th>Name</th>
+
+            <th>Date of Birth</th>
+
+            <th>Date of Death</th>
+
+            <th>Author</th>
+
+            <th>Submission Date</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+    {% for obituary in obituaries.items %}
+
+        <tr>
+
+            <td>{{ obituary.name }}</td>
+
+            <td>{{ obituary.date_of_birth }}</td>
+
+            <td>{{ obituary.date_of_death }}</td>
+
+            <td>{{ obituary.author }}</td>
+
+            <td>{{ obituary.submission_date }}</td>
+
+        </tr>
+
+        <h3>Share This Platform</h3>
+
+<a href="https://www.facebook.com/sharer/sharer.php?u={{ request.url }}"
+   target="_blank">
+    Share on Facebook
+</a>
+
+<br><br>
+
+<a href="https://twitter.com/intent/tweet?url={{ request.url }}"
+   target="_blank">
+    Share on X (Twitter)
+</a>
+
+<br><br>
+
+<a href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.url }}"
+   target="_blank">
+    Share on LinkedIn
+</a>
+
+    {% endfor %}
+
+<div style="margin-top:30px; text-align:center;">
+
+{% if obituaries.has_prev %}
+
+<a href="{{ url_for('view_obituaries',
+page=obituaries.prev_num) }}">
+
+Previous
+
+</a>
+
+{% endif %}
+
+&nbsp;&nbsp;
+
+{% if obituaries.has_next %}
+
+<a href="{{ url_for('view_obituaries',
+page=obituaries.next_num) }}">
+
+Next
+
+</a>
+
+{% endif %}
+
+</div>
+
+    </tbody>
+
+</table>
+
+</main>
+
+</body>
+
+<footer
+style="margin-top:40px;
+text-align:center;
+color:#666;">
+
+<p>
+
+© 2026 Obituary Submission Platform
+
+</p>
+
+</footer>
+
+</html>

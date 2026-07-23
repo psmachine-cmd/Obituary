@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ page_title if page_title else "Obituary Submission Platform" }}</title>
+
+<meta name="description"
+      content="{{ meta_description if meta_description else 'Submit and manage obituaries online.' }}">
+
+<meta name="keywords"
+      content="obituary, memorial, funeral, remembrance">
+
+<meta name="author"
+      content="Obituary Platform">
+
+    <link rel="canonical" href="{{ request.url }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <meta property="og:title"
+      content="{{ page_title if page_title else 'Obituary Platform' }}">
+
+<meta property="og:description"
+      content="{{ meta_description if meta_description else 'Online obituary management platform.' }}">
+
+<meta property="og:type"
+      content="website">
+
+<meta property="og:url"
+      content="{{ request.url }}">
+
+
+<script type="application/ld+json">
+{
+    "@context":"https://schema.org",
+    "@type":"WebSite",
+    "name":"Obituary Platform",
+    "url":"{{ request.url }}"
+}
+</script>
+
+</head>
+
+<body>
+
+<main class="container">
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+    <h1>Obituary Submission Platform</h1>
+    <p style="text-align:center; margin-bottom:20px;">
+    <a href="{{ url_for('view_obituaries') }}">
+        View Submitted Obituaries
+    </a>
+    </p>
+
+    <p>
+        Please complete the form below to submit an obituary.
+    </p>
+<form action="/submit_obituary" method="POST">
+
+        <div class="form-group">
+
+            <label>Name</label>
+
+            <input
+            type="text"
+            name="name"
+          placeholder="Enter Full Name"
+            required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Date of Birth</label>
+
+            <input type="date"
+            name="date_of_birth"
+            required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Date of Death</label>
+
+            <input type="date"
+            name="date_of_death"
+            required>
+
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Obituary Content</label>
+
+            <textarea
+                name="content"
+                rows="7"
+                placeholder="Write the obituary here..."
+                required></textarea>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Author</label>
+
+            <input
+                type="text"
+                name="author"
+                placeholder="Submitted By"
+                required>
+
+        </div>
+
+        <button type="submit">
+            Submit Obituary
+        </button>
+
+    </form>
+
+</main>
+
+</body>
+<footer
+style="margin-top:40px;
+text-align:center;
+color:#666;">
+
+<p>
+
+© 2026 Obituary Submission Platform
+
+</p>
+
+</footer>
+
+</html>
